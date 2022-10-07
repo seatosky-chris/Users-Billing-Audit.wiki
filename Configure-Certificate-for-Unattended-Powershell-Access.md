@@ -45,7 +45,10 @@ It differs primarily in the Certificate setup as their instructions did not seem
 
     On the API Permissions page that opens, do the following steps:
     1. **API / Permissions name**: Verify the value **Exchange.ManageAsApp** is shown.
-    2. **Status:** The current incorrect value is **Not granted for <Organization>**, and this value needs to be changed.
+    2. **Add additional permissions**: If this organization uses Azure, choose **Add a permission > Microsoft Graph > Application Permissions** then search for and add the following additional 2 permissions:
+        1. User.Read.All
+        2. AuditLog.Read.All
+    3. **Status:** The current incorrect value is **Not granted for <Organization>**, and this value needs to be changed.
         ![APIPermissions-NotGranted](https://user-images.githubusercontent.com/22362786/128408031-6a751bdb-768b-4dfd-a888-ea153dec41b7.png)
         Select **Grant admin consent for <Organization>**, read the confirmation dialog that opens, and then click **Yes**.
         
@@ -71,6 +74,8 @@ It differs primarily in the Certificate setup as their instructions did not seem
     If using an older server (2012 R2 and below) some of the above parameters won't work. You can use the following commands instead:`[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12`
     `Install-Module -Name PSPKI; Import-Module PSPKI`
     `New-SelfSignedCertificateEx -Subject "CN=User Audit" -FriendlyName "For User Audit Exchange API" -StoreLocation "LocalMachine" -Exportable`
+
+    If you are setting the User Audit up for use with **Azure**, use the 2nd command to generate the cert. I have no been able to determine why, but the standard way of generating the cert won't work with it.
 
 9. Open the "Manage Computer Certificates" tool on the device (search for **computer certificates**). Look for the newly created certificate under "Personal > Certificates". You should see the "User Audit" certificate you just created here.
 
